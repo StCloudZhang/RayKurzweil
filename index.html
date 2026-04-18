@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>雷·库兹韦尔：奇点思想库 | 英语 · 斯瓦希里语 · 中文</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e6edf4 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1a2a3f;
+            padding: 2rem 1.5rem;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b2b44, #1c6e8f, #2a9d8f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .sub {
+            font-size: 0.9rem;
+            color: #2c4c6e;
+            border-top: 2px solid rgba(28, 110, 143, 0.25);
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+
+        .lang-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.2rem;
+        }
+        .lang-toggle {
+            background: #ffffffcc;
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 0.8rem;
+            border-radius: 40px;
+            display: inline-flex;
+            gap: 0.3rem;
+            border: 1px solid #cbdde9;
+        }
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 32px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+            color: #2c4c6e;
+        }
+        .lang-btn.active {
+            background: #1c6e8f;
+            color: white;
+        }
+
+        .two-columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .summary-card {
+            flex: 1.2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .quiz-card {
+            flex: 1;
+            min-width: 360px;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            padding: 1.8rem;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .quiz-card::-webkit-scrollbar { width: 6px; }
+        .quiz-card::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        .quiz-card::-webkit-scrollbar-thumb { background: #8ba0ae; border-radius: 10px; }
+
+        .book-selector {
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            border-bottom: 2px dashed #cbdde9;
+            padding-bottom: 1rem;
+        }
+        .selector-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .selector-group label {
+            font-weight: 600;
+            color: #1a5d7a;
+        }
+        select {
+            background: #f1f5f9;
+            border: 1px solid #cbdde6;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .current-book-badge {
+            background: #eef2fa;
+            border-radius: 2rem;
+            padding: 0.3rem 1rem;
+            font-size: 0.75rem;
+            color: #115e7c;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border-left: 5px solid #1c6e8f;
+            padding-left: 1rem;
+        }
+
+        .summary-text { line-height: 1.65; color: #1e2f3e; }
+        .summary-text p { margin-bottom: 1rem; }
+        .key-points { background: #eef4fc; border-radius: 1.2rem; padding: 1rem; margin: 1rem 0; }
+        .key-points h3 { font-size: 1.1rem; margin-bottom: 0.6rem; color: #115e7c; }
+        .key-points ul { list-style: none; padding-left: 0; }
+        .key-points li { margin-bottom: 0.5rem; display: flex; gap: 0.6rem; }
+        .key-points li::before { content: "✨"; }
+        .quote { background: #f9f3e3; padding: 0.8rem; border-radius: 1rem; margin: 1rem 0; border-left: 4px solid #e0a800; font-style: italic; }
+
+        .quiz-question { margin-bottom: 1.3rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e2edf2; }
+        .question-text { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; color: #0f3b4f; }
+        .options { display: flex; flex-direction: column; gap: 0.4rem; }
+        .option { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; background: #f8fafc; padding: 0.3rem 0.6rem; border-radius: 1rem; border: 1px solid #e2edf2; font-size: 0.8rem; }
+        .option:hover { background: #eef2fa; }
+        input[type="radio"] { accent-color: #1c6e8f; }
+        .quiz-feedback { background: #eef2f9; border-radius: 1rem; padding: 0.4rem 0.7rem; margin: 0.4rem 0; font-size: 0.75rem; text-align: center; }
+        .score-area { display: flex; justify-content: space-between; margin: 0.5rem 0; }
+        .score-badge { background: #1c6e8f; color: white; padding: 0.2rem 0.8rem; border-radius: 40px; font-size: 0.75rem; font-weight: 600; }
+        .btn-group { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+        button { background: #1c6e8f; border: none; padding: 0.5rem 1rem; border-radius: 2rem; font-weight: 600; font-size: 0.8rem; color: white; cursor: pointer; flex: 1; }
+        button.reset-btn { background: #5b6f82; }
+        button:hover { background: #0e556f; transform: scale(0.97); }
+        .correct-feedback { color: #0f6e3f; background: #e0f2e9; border-left: 3px solid #2c9c6e; }
+        .wrong-feedback { color: #aa2e3e; background: #fee9ec; border-left: 3px solid #d9534f; }
+        footer { text-align: center; margin-top: 1rem; font-size: 0.65rem; color: #6c7f8f; }
+
+        @media (max-width: 880px) { body { padding: 1rem; } .quiz-card { max-height: none; } }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="lang-bar">
+        <div class="lang-toggle">
+            <button id="btnEnglish" class="lang-btn active">🇬🇧 English</button>
+            <button id="btnSwahili" class="lang-btn">🇹🇿 Kiswahili</button>
+            <button id="btnChinese" class="lang-btn">🇨🇳 中文</button>
+        </div>
+    </div>
+    <div class="hero">
+        <h1 id="mainTitle">🧠 Ray Kurzweil · 奇点思想库</h1>
+        <div class="sub" id="subTitle">五部著作精读 | 20题综合测验 | 三语切换</div>
+    </div>
+
+    <div class="two-columns">
+        <div class="summary-card">
+            <div class="book-selector">
+                <div class="selector-group">
+                    <label id="bookSelectLabel">📚 选择著作 / Select book:</label>
+                    <select id="bookSelect">
+                        <option value="singularity_nearer">✨ 奇点更近 / The Singularity Is Nearer</option>
+                        <option value="singularity">🚀 奇点临近 / The Singularity Is Near</option>
+                        <option value="how_to_create_mind">🧬 如何创造思维 / How to Create a Mind</option>
+                        <option value="transcendent_man">⚡ 超越时空 / Transcendent Man</option>
+                        <option value="age_of_spiritual_machines">🤖 灵魂机器时代 / Age of Spiritual Machines</option>
+                    </select>
+                </div>
+                <div class="current-book-badge" id="currentBookBadge">📖 核心思想</div>
+            </div>
+            <div id="dynamicSummary"></div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="section-title"><span>📋</span> <span id="quizTitle">20题综合测验</span></div>
+            <p id="quizDesc" style="font-size:0.75rem; margin-bottom:0.8rem; color:#2c4c6e;">涵盖加速回报定律、GNR、思维上传、长寿逃逸速度等</p>
+            <div id="quizContainer"></div>
+            <div class="quiz-feedback" id="globalFeedback" style="display:none;"></div>
+            <div class="score-area">
+                <span class="score-badge" id="scoreDisplay">得分: 0 / 20</span>
+                <span id="attemptStatus" style="font-size:0.7rem;"></span>
+            </div>
+            <div class="btn-group">
+                <button id="submitQuiz">✓ 提交答案</button>
+                <button id="resetQuiz" class="reset-btn">⟳ 重置测验</button>
+            </div>
+            <footer id="footerNote">🎯 基于库兹韦尔核心著作设计</footer>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ======================= 三语书籍摘要 =======================
+    const booksData = {
+        singularity_nearer: {
+            en: { title: "The Singularity Is Nearer", summary: `<div class="summary-text"><p>In <strong>The Singularity Is Nearer</strong>, Kurzweil updates his core thesis: the human-technology merger will occur around 2045. Nanobots maintain cells, achieving longevity escape velocity.</p><div class="key-points"><h3>🔮 Key Insights</h3><ul><li>Brain reverse‑engineering: connectomics brings whole‑brain emulation closer.</li><li>Abundance & ethics: energy and food abundance, but ethical coordination needed.</li><li>Human 2.0: deep integration of biological and non‑biological intelligence.</li></ul></div><div class="quote">“The next 20 years will bring change equivalent to the past 20,000 years.”</div></div>` },
+            sw: { title: "Upekee Umekaribia Zaidi", summary: `<div class="summary-text"><p>Katika <strong>Upekee Umekaribia Zaidi</strong>, Kurzweil anasisitiza: muunganiko wa binadamu na teknolojia utafika karibu 2045. Nanoboti zitatunza seli, kufikia kasi ya kutoroka kuzeeka.</p><div class="key-points"><h3>🔮 Maarifa Muhimu</h3><ul><li>Uhandisi wa ubongo kinyume: connectomics inakaribisha uigaji kamili.</li><li>Utelezi na maadili: wingi wa nishati na chakula.</li><li>Binadamu toleo la 2.0: muunganiko wa kina wa akili.</li></ul></div><div class="quote">“Miaka 20 ijayo italeta mabadiliko sawa na miaka 20,000 iliyopita.”</div></div>` },
+            zh: { title: "《奇点更近》", summary: `<div class="summary-text"><p>在<strong>《奇点更近》</strong>中，库兹韦尔更新核心论点：人类与技术的融合将在2045年左右到来。纳米机器人维护细胞，实现长寿逃逸速度。</p><div class="key-points"><h3>🔮 核心洞见</h3><ul><li>大脑逆向工程：连接组学使全脑仿真更近。</li><li>富足与伦理：能源和食物充裕，但需要伦理协调。</li><li>人类2.0：生物与非生物智能深度融合。</li></ul></div><div class="quote">“未来20年的变化将等同于过去20000年。”</div></div>` }
+        },
+        singularity: {
+            en: { title: "The Singularity Is Near", summary: `<div class="summary-text"><p><strong>The Singularity Is Near (2005)</strong> introduces the law of accelerating returns: exponential tech growth leads to the Singularity by 2045. GNR revolution, nanomedicine, and merging with AI.</p><div class="key-points"><h3>📡 Classic Concepts</h3><ul><li>Accelerating returns: computing power doubles every ~18 months.</li><li>Overcoming disease: nanobots eradicate cancer & aging.</li><li>Cosmic destiny: intelligence expands across universe.</li></ul></div><div class="quote">“The Singularity will allow us to transcend biological limitations.”</div></div>` },
+            sw: { title: "Upekee Uko Karibu", summary: `<div class="summary-text"><p><strong>Upekee Uko Karibu (2005)</strong> inaanzisha sheria ya mapato yanayoongezeka kasi: ukuaji wa kielelezo unaongoza kwenye Upekee ifikapo 2045.</p><div class="key-points"><h3>📡 Dhana za Kawaida</h3><ul><li>Mapato yanayoongezeka kasi: nguvu za kompyuta huongezeka mara mbili kila miezi 18.</li><li>Kushinda magonjwa: nanoboti huondoa saratani na kuzeeka.</li><li>Hatima ya ulimwengu: akili huenea katika ulimwengu wote.</li></ul></div><div class="quote">“Upekee utaturuhusu kuvuka vikwazo vya kibiolojia.”</div></div>` },
+            zh: { title: "《奇点临近》", summary: `<div class="summary-text"><p><strong>《奇点临近》(2005)</strong> 系统阐述了加速回报定律：指数级技术增长导致2045年奇点来临。GNR革命、纳米医学、与AI融合。</p><div class="key-points"><h3>📡 经典概念</h3><ul><li>加速回报：计算能力每18个月翻倍。</li><li>克服疾病：纳米机器人根除癌症和衰老。</li><li>宇宙命运：智能扩展到全宇宙。</li></ul></div><div class="quote">“奇点将让我们超越生物限制。”</div></div>` }
+        },
+        how_to_create_mind: {
+            en: { title: "How to Create a Mind", summary: `<div class="summary-text"><p><strong>How to Create a Mind</strong> focuses on pattern recognition: ~300 million pattern recognizers form hierarchical intelligence. Mind uploading via nanobots.</p><div class="key-points"><h3>🧩 Key Insights</h3><ul><li>Hierarchical thinking: from simple features to abstract concepts.</li><li>Mind uploading path: nanobots scan connectome, then simulate.</li><li>Consciousness in machines.</li></ul></div><div class="quote">“The neocortex is the jewel of human thought.”</div></div>` },
+            sw: { title: "Jinsi ya Kuunda Akili", summary: `<div class="summary-text"><p><strong>Jinsi ya Kuunda Akili</strong> inazingatia utambuzi wa muundo: vitambuzi milioni 300 vya muundo huunda akili ya ngazi mbalimbali.</p><div class="key-points"><h3>🧩 Maarifa Muhimu</h3><ul><li>Kufikiri kwa viwango: kutoka sifa rahisi hadi dhana.</li><li>Njia ya kupakia akili: nanoboti huchanganua muunganiko.</li><li>Fahamu katika mashine.</li></ul></div><div class="quote">“Gamba la ubongo ni kito cha fikra za binadamu.”</div></div>` },
+            zh: { title: "《如何创造思维》", summary: `<div class="summary-text"><p><strong>《如何创造思维》</strong>聚焦模式识别理论：约3亿个模式识别器形成层级智能。通过纳米机器人实现思维上传。</p><div class="key-points"><h3>🧩 关键洞见</h3><ul><li>层级思维：从简单特征到抽象概念。</li><li>思维上传路径：纳米机器人扫描连接组并模拟。</li><li>机器中的意识。</li></ul></div><div class="quote">“新皮质是人类思维的宝石。”</div></div>` }
+        },
+        transcendent_man: {
+            en: { title: "Transcendent Man", summary: `<div class="summary-text"><p>Part autobiography, part futurism: Kurzweil's inventions and vision of <strong>Human 2.0</strong> — transcending disease via nanotech and AI.</p><div class="key-points"><h3>🌟 Life & Vision</h3><ul><li>Inventor's mission: from childhood curiosity to Kurzweil Technologies.</li><li>Digital afterlife: reconstructing his father's mind.</li><li>Techno‑optimism.</li></ul></div><div class="quote">“My goal is to expand the frontiers of the human spirit.”</div></div>` },
+            sw: { title: "Mtu Anayevuka Mipaka", summary: `<div class="summary-text"><p>Sehemu ya tawasifu, sehemu ya futurism: uvumbuzi wa Kurzweil na maono ya <strong>Binadamu Toleo la 2.0</strong>.</p><div class="key-points"><h3>🌟 Maisha na Maono</h3><ul><li>Dhamira ya mvumbuzi.</li><li>Maisha ya baada ya kifo dijitali.</li><li>Matumaini ya kiteknolojia.</li></ul></div><div class="quote">“Lengo langu ni kupanua mipaka ya roho ya binadamu.”</div></div>` },
+            zh: { title: "《超越时空》", summary: `<div class="summary-text"><p>半自传体，库兹韦尔的发明生涯与<strong>人类2.0</strong>愿景——通过纳米技术和AI超越疾病。</p><div class="key-points"><h3>🌟 人生与远见</h3><ul><li>发明家的使命。</li><li>数字来世：重建父亲的思想。</li><li>技术乐观主义。</li></ul></div><div class="quote">“我的目标是扩展人类精神的边界。”</div></div>` }
+        },
+        age_of_spiritual_machines: {
+            en: { title: "The Age of Spiritual Machines", summary: `<div class="summary-text"><p>Published 1999, predicted wearables, IoT, and human‑AI symbiosis. Introduced the <strong>reverse Turing test</strong>.</p><div class="key-points"><h3>💡 Prophetic Visions</h3><ul><li>Ubiquitous computing.</li><li>Spiritual machines: consciousness in non‑biological entities.</li><li>Exponential economy.</li></ul></div><div class="quote">“We are creating a new form of intelligence.”</div></div>` },
+            sw: { title: "Enzi ya Mashine za Kiroho", summary: `<div class="summary-text"><p>Ilichapishwa 1999, ilitabiri vifaa vya kuvaliwa, IoT, na ushirikiano wa binadamu na AI. Ilianzisha <strong>jaribio la Turing kinyume</strong>.</p><div class="key-points"><h3>💡 Maono ya Kiunabii</h3><ul><li>Kompyuta kila mahali.</li><li>Mashine za kiroho: fahamu katika huluki zisizo za kibiolojia.</li><li>Uchumi wa kielelezo.</li></ul></div><div class="quote">“Tunaunda aina mpya ya akili.”</div></div>` },
+            zh: { title: "《灵魂机器时代》", summary: `<div class="summary-text"><p>1999年出版，预言了可穿戴设备、物联网和人机共生。提出了<strong>反向图灵测试</strong>。</p><div class="key-points"><h3>💡 预言性远见</h3><ul><li>普适计算。</li><li>灵魂机器：非生物实体中的意识。</li><li>指数经济。</li></ul></div><div class="quote">“我们正在创造一种新的智能形式。”</div></div>` }
+        }
+    };
+
+    // ======================= 20题三语测验 =======================
+    const quizDataEn = [
+        { q: "What is the core idea of Kurzweil's 'law of accelerating returns'?", opts: ["Linear tech progress","Exponential growth in computing, rate accelerates","Human lifespan doubles","Only hardware improves"], correct:1, expl:"Exponential growth and accelerating pace are central." },
+        { q: "Which book first fully articulated the Singularity framework?", opts: ["Age of Spiritual Machines","How to Create a Mind","The Singularity Is Near (2005)","The Singularity Is Nearer"], correct:2, expl:"The Singularity Is Near (2005) made the concept famous." },
+        { q: "In 'How to Create a Mind', what is the basic computational unit of the neocortex?", opts: ["Random neural net","Hierarchical pattern recognizers","Quantum bits","Holographic storage"], correct:1, expl:"~300 million pattern recognizers arranged hierarchically." },
+        { q: "What is 'longevity escape velocity'?", opts: ["Live to 150 then stop","Medical progress adds >1 year/year, outrunning aging","Only cryonics","Gene editing adds 10%"], correct:1, expl:"Nanotech can eventually outpace aging." },
+        { q: "Path to mind uploading?", opts: ["fMRI only","Nanobots scan connectome + simulation","Text reconstruction","Quantum brute force"], correct:1, expl:"Nanobots map the connectome, then simulate." },
+        { q: "Which book first predicted human-AI fusion as 'spiritual machines'?", opts: ["Age of Spiritual Machines (1999)","Singularity Is Nearer","Transcendent Man","Singularity Is Near"], correct:0, expl:"1999 book introduced deep symbiosis." },
+        { q: "What does GNR stand for?", opts: ["Genetics, Nanotech, Robotics/AI","Global Networks, Robotics","Genomics, Nanobots, Radiation","Generalized Neural Robotics"], correct:0, expl:"Genetics, Nanotechnology, Robotics/AI." },
+        { q: "Approximate Singularity year?", opts: ["2030","2045","2059","2100"], correct:1, expl:"Kurzweil maintains 2045." },
+        { q: "Mind uploading depends primarily on?", opts: ["Deep learning only","Whole-brain emulation & connectome scanning","Brain-computer typing","Cloud backup"], correct:1, expl:"Requires nanoscale scanning." },
+        { q: "In 'Age of Spiritual Machines', what became ubiquitous?", opts: ["VR helmets","Wearables & smart environments","Space elevators","Fusion reactors"], correct:1, expl:"Predicted embedded intelligence everywhere." },
+        { q: "What is the 'reverse Turing test'?", opts: ["AI tests human","Machines human-like, humans enhance","Human tests AI","AI mimics human"], correct:1, expl:"Both sides converge." },
+        { q: "'Human 2.0' refers to?", opts: ["Gene-edited babies","Nanotech+AI enhanced humans","Mind uploading","Exoskeletons"], correct:1, expl:"Augmented via tech." },
+        { q: "Medical nanorobots envisioned by Kurzweil?", opts: ["Repair cells & fight disease","Build large structures","Only drug delivery","Replace white blood cells"], correct:0, expl:"Maintain health at cellular level." },
+        { q: "Which is NOT part of Kurzweil's abundance?", opts: ["Clean energy","Material abundance","Mind uploading eliminates food","AI assistants"], correct:2, expl:"Bodies still need nutrition." },
+        { q: "When does Kurzweil predict human-level AI?", opts: ["Already achieved","~2029","2050","2045"], correct:1, expl:"Famously predicted 2029." },
+        { q: "Number of pattern recognizers in neocortex?", opts: ["300 million","100 million","1 billion","30 million"], correct:0, expl:"~300 million." },
+        { q: "Update in 'The Singularity Is Nearer'?", opts: ["Rejects accelerating returns","Longevity escape velocity sooner","Singularity canceled","Focus only on space"], correct:1, expl:"Recent progress suggests faster timelines." },
+        { q: "Kurzweil's stance on technology?", opts: ["Pessimism","Optimism, human-AI symbiosis","Reject enhancement","Laissez-faire"], correct:1, expl:"Optimistic about human liberation." },
+        { q: "Which concept was NOT invented by Kurzweil?", opts: ["Law of accelerating returns","The Singularity","Pattern recognition theory","Moore's Law"], correct:3, expl:"Moore's Law by Gordon Moore." },
+        { q: "Ultimate destiny of intelligence per Kurzweil?", opts: ["Extinction by AI","Biological-nonbiological merger, cosmic expansion","Return to primitive","Stagnation"], correct:1, expl:"Intelligence spreads across universe." }
+    ];
+
+    const quizDataSw = [
+        { q: "Wazo kuu la 'sheria ya mapato yanayoongezeka kasi'?", opts: ["Maendeleo ya mstari","Ukuaji wa kielelezo, kasi inaongeza kasi","Urefu wa maisha unaongezeka mara mbili","Vifaa tu vinavyoboreshwa"], correct:1, expl:"Ukuaji wa kielelezo ndio msingi." },
+        { q: "Kitabu gani kilitoa kwanza mfumo kamili wa Upekee?", opts: ["Enzi ya Mashine za Kiroho","Jinsi ya Kuunda Akili","Upekee Uko Karibu (2005)","Upekee Umekaribia Zaidi"], correct:2, expl:"Upekee Uko Karibu (2005) kilitoa wazo hili." },
+        { q: "Katika 'Jinsi ya Kuunda Akili', kitengo cha msingi cha gamba la ubongo?", opts: ["Network ya nasibu","Vitambuzi vya muundo vya ngazi","Biti za quantum","Hifadhi ya holografia"], correct:1, expl:"Vitambuzi milioni 300." },
+        { q: "Kasi ya kutoroka kuzeeka?", opts: ["Kuishi hadi 150","Maendeleo ya matibabu huongeza zaidi ya mwaka mmoja","Kuhifadhi mwili kwa baridi","Uhariri wa jeni"], correct:1, expl:"Nanoteknolojia inaweza kuzidi kuzeeka." },
+        { q: "Njia ya kupakia akili?", opts: ["fMRI pekee","Nanoboti huchanganua muunganiko + uigaji","Ujenzi wa maandishi","Nguvu za quantum"], correct:1, expl:"Nanoboti huchora ramani ya muunganiko." },
+        { q: "Kitabu gani kilitabiri muunganiko kama 'mashine za kiroho'?", opts: ["Enzi ya Mashine za Kiroho (1999)","Upekee Umekaribia Zaidi","Mtu Anayevuka Mipaka","Upekee Uko Karibu"], correct:0, expl:"Kitabu cha 1999." },
+        { q: "GNR inasimamia nini?", opts: ["Jenetics, Nanoteknolojia, Robotiki/AI","Mitandao ya Kimataifa, Robotiki","Jenomiki, Nanoboti, Mionzi","Robotiki za Neural"], correct:0, expl:"Jenetics, Nanoteknolojia, Robotiki/AI." },
+        { q: "Mwaka wa Upekee?", opts: ["2030","2045","2059","2100"], correct:1, expl:"Kurzweil anashikilia 2045." },
+        { q: "Upakiaji wa akili unategemea nini?", opts: ["Kujifunza kwa kina","Uigaji kamili wa ubongo na skana ya muunganiko","Kuandika kwa mawazo","Nakala za kumbukumbu"], correct:1, expl:"Inahitaji skana ya nanoscale." },
+        { q: "Katika 'Enzi ya Mashine za Kiroho', nini kilienea?", opts: ["Helmeti za VR","Vifaa vya kuvaliwa na mazingira mahiri","Vipandisha anga","Reactor za muunganisho"], correct:1, expl:"Alitabiri akili iliyopachikwa kila mahali." },
+        { q: "Jaribio la Turing kinyume?", opts: ["AI inajaribu binadamu","Mashine huiga binadamu, binadamu wanajiimarisha","Binadamu anajaribu AI","AI humwiga binadamu"], correct:1, expl:"Pande zote zinakutana." },
+        { q: "Binadamu Toleo la 2.0?", opts: ["Watoto waliobadilishwa jeni","Binadamu walioimarishwa kwa nanoteknolojia na AI","Kupakia akili","Vifaa vya mifupa"], correct:1, expl:"Uwezo umeimarishwa kwa teknolojia." },
+        { q: "Nanoboti za kimatibabu?", opts: ["Kutengeneza seli na kupambana na magonjwa","Kujenga miundo mikubwa","Utumaji wa dawa tu","Kuchukua nafasi ya seli nyeupe"], correct:0, expl:"Zinadumisha afya katika ngazi ya seli." },
+        { q: "Dhana gani SIYO uwingi wa Kurzweil?", opts: ["Nishati safi","Uwingi wa nyenzo","Kupakia akili huondoa chakula","Msaidizi wa AI"], correct:2, expl:"Miili bado inahitaji lishe." },
+        { q: "Kurzweil anatabiri lini AI ya kiwango cha binadamu?", opts: ["Tayari","~2029","2050","2045"], correct:1, expl:"Alitabiri 2029." },
+        { q: "Idadi ya vitambuzi vya muundo kwenye gamba?", opts: ["Milioni 300","Milioni 100","Bilioni 1","Milioni 30"], correct:0, expl:"Takriban milioni 300." },
+        { q: "Sasisho katika 'Upekee Umekaribia Zaidi'?", opts: ["Inakataa mapato yanayoongezeka","Kasi ya kutoroka kuzeeka mapema","Upekee umefutwa","Inazingatia anga"], correct:1, expl:"Maendeleo ya hivi kariboni yanapendekeza ratiba za haraka." },
+        { q: "Msimamo wa Kurzweil kuhusu teknolojia?", opts: ["Kutokuwa na matumaini","Matumaini, ushirikiano wa binadamu na AI","Kukataa uimarishaji","Laissez-faire"], correct:1, expl:"Ana matumaini." },
+        { q: "Dhana gani haikuumbwa na Kurzweil?", opts: ["Sheria ya mapato yanayoongezeka","Upekee","Nadharia ya utambuzi wa muundo","Sheria ya Moore"], correct:3, expl:"Sheria ya Moore ni ya Gordon Moore." },
+        { q: "Hatima ya mwisho ya akili?", opts: ["Kuangamizwa na AI","Muunganiko na upanuzi wa ulimwengu","Kurudi kwa hali ya zamani","Kukwama"], correct:1, expl:"Akili huenea katika ulimwengu." }
+    ];
+
+    const quizDataZh = [
+        { q: "库兹韦尔'加速回报定律'的核心思想是什么？", opts: ["线性技术进步","计算能力指数增长，且速率本身加速","人类寿命每十年翻倍","只有硬件改进"], correct:1, expl:"指数增长和加速是核心。" },
+        { q: "哪本书首次完整阐述了奇点框架？", opts: ["《灵魂机器时代》","《如何创造思维》","《奇点临近》(2005)","《奇点更近》"], correct:2, expl:"2005年《奇点临近》使该概念闻名。" },
+        { q: "在《如何创造思维》中，新皮质的基本计算单元是什么？", opts: ["随机神经网络","层级模式识别器","量子比特","全息存储"], correct:1, expl:"约3亿个模式识别器层级排列。" },
+        { q: "什么是'长寿逃逸速度'？", opts: ["活到150岁停止","医学进步每年增加超过一年健康寿命，超越衰老","仅冷冻人体","基因编辑增加10%"], correct:1, expl:"纳米技术最终可以超越衰老。" },
+        { q: "思维上传的路径是什么？", opts: ["仅功能性磁共振成像","纳米机器人扫描连接组+模拟","文本重建思维","量子暴力破解"], correct:1, expl:"纳米机器人绘制连接组图谱，然后模拟。" },
+        { q: "哪本书首次预言人机融合为'灵魂机器'？", opts: ["《灵魂机器时代》(1999)","《奇点更近》","《超越时空》","《奇点临近》"], correct:0, expl:"1999年的书引入了深度融合。" },
+        { q: "GNR代表什么？", opts: ["基因工程、纳米技术、机器人/AI","全球网络、机器人","基因组学、纳米机器人、辐射","通用神经机器人"], correct:0, expl:"基因工程、纳米技术、机器人/AI。" },
+        { q: "库兹韦尔预测的奇点大约年份？", opts: ["2030","2045","2059","2100"], correct:1, expl:"库兹韦尔坚持2045年。" },
+        { q: "思维上传主要依赖什么？", opts: ["仅深度学习","全脑仿真和连接组扫描","脑机打字","云端备份"], correct:1, expl:"需要纳米级扫描。" },
+        { q: "在《灵魂机器时代》中，什么变得无处不在？", opts: ["VR头盔","可穿戴设备和智能环境","太空电梯","聚变反应堆"], correct:1, expl:"预言智能嵌入各处。" },
+        { q: "什么是'反向图灵测试'？", opts: ["AI测试人类","机器像人类，人类增强","人类测试AI","AI模仿人类"], correct:1, expl:"双方趋同。" },
+        { q: "'人类2.0'指的是什么？", opts: ["基因编辑婴儿","纳米技术+AI增强的人类","思维上传","外骨骼"], correct:1, expl:"通过技术增强。" },
+        { q: "库兹韦尔设想的医用纳米机器人？", opts: ["修复细胞和对抗疾病","建造大型结构","仅药物输送","替代白细胞"], correct:0, expl:"在细胞层面维护健康。" },
+        { q: "哪一项不是库兹韦尔'富足'的一部分？", opts: ["清洁能源","物质富足","思维上传消除食物需求","AI助手"], correct:2, expl:"身体仍需营养。" },
+        { q: "库兹韦尔预测人类级AI何时出现？", opts: ["已经实现","~2029年","2050年","2045年"], correct:1, expl:"著名预测2029年。" },
+        { q: "新皮质中模式识别器的数量？", opts: ["3亿","1亿","10亿","3000万"], correct:0, expl:"约3亿个。" },
+        { q: "《奇点更近》相比早期著作的更新？", opts: ["否定加速回报","长寿逃逸速度可能更快到来","奇点取消","只关注太空"], correct:1, expl:"近期进展表明时间表更快。" },
+        { q: "库兹韦尔对技术的哲学立场？", opts: ["技术悲观主义","技术乐观主义，人机共生","拒绝所有增强","自由放任"], correct:1, expl:"对人类解放持乐观态度。" },
+        { q: "哪个概念不是库兹韦尔提出的？", opts: ["加速回报定律","奇点","模式识别理论","摩尔定律"], correct:3, expl:"摩尔定律由戈登·摩尔提出。" },
+        { q: "库兹韦尔认为智能的最终命运？", opts: ["被AI灭绝","生物-非生物融合，宇宙扩张","回归原始","停滞"], correct:1, expl:"智能在宇宙中扩散。" }
+    ];
+
+    // 全局状态
+    let currentLang = "en";
+    let currentBookKey = "singularity_nearer";
+    let userAnswers = new Array(20).fill(null);
+    let quizSubmitted = false;
+
+    // DOM
+    const bookSelect = document.getElementById("bookSelect");
+    const dynamicSummary = document.getElementById("dynamicSummary");
+    const currentBookBadge = document.getElementById("currentBookBadge");
+    const quizContainer = document.getElementById("quizContainer");
+    const submitBtn = document.getElementById("submitQuiz");
+    const resetBtn = document.getElementById("resetQuiz");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const globalFeedback = document.getElementById("globalFeedback");
+    const attemptStatus = document.getElementById("attemptStatus");
+
+    function getCurrentQuiz() {
+        if (currentLang === "en") return quizDataEn;
+        if (currentLang === "sw") return quizDataSw;
+        return quizDataZh;
+    }
+
+    function updateUIText() {
+        const titles = {
+            en: { main: "🧠 Ray Kurzweil · The Singularity Library", sub: "5 Books + 20-Question Quiz | EN / SW / 中文", quizTitle: "20-Question Quiz", quizDesc: "Covers law of accelerating returns, GNR, mind uploading, longevity escape velocity.", submit: "✓ Submit Answers", reset: "⟳ Reset Quiz", footer: "🎯 Based on Kurzweil's core works", bookLabel: "📚 Select book:" },
+            sw: { main: "🧠 Ray Kurzweil · Maktaba ya Upekee", sub: "Vitabu 5 + Maswali 20 | EN / SW / 中文", quizTitle: "Maswali 20", quizDesc: "Yanahusu sheria ya mapato yanayoongezeka kasi, GNR, upakiaji wa akili.", submit: "✓ Wasilisha", reset: "⟳ Weka Upya", footer: "🎯 Kulingana na kazi za Kurzweil", bookLabel: "📚 Chagua kitabu:" },
+            zh: { main: "🧠 雷·库兹韦尔 · 奇点思想库", sub: "五部著作 + 20题测验 | 英语 / 斯瓦希里语 / 中文", quizTitle: "20题综合测验", quizDesc: "涵盖加速回报定律、GNR、思维上传、长寿逃逸速度等", submit: "✓ 提交答案", reset: "⟳ 重置测验", footer: "🎯 基于库兹韦尔核心著作", bookLabel: "📚 选择著作:" }
+        };
+        const t = titles[currentLang];
+        document.getElementById("mainTitle").innerText = t.main;
+        document.getElementById("subTitle").innerText = t.sub;
+        document.getElementById("quizTitle").innerText = t.quizTitle;
+        document.getElementById("quizDesc").innerText = t.quizDesc;
+        document.getElementById("submitQuiz").innerText = t.submit;
+        document.getElementById("resetQuiz").innerText = t.reset;
+        document.getElementById("footerNote").innerText = t.footer;
+        document.getElementById("bookSelectLabel").innerText = t.bookLabel;
+    }
+
+    function loadBookSummary() {
+        const data = booksData[currentBookKey];
+        if (data && data[currentLang]) {
+            dynamicSummary.innerHTML = data[currentLang].summary;
+            currentBookBadge.innerText = `📘 ${data[currentLang].title}`;
+        }
+    }
+
+    function renderQuiz() {
+        const quiz = getCurrentQuiz();
+        let html = '';
+        for (let i = 0; i < quiz.length; i++) {
+            const q = quiz[i];
+            const selected = userAnswers[i];
+            const showExp = quizSubmitted;
+            let optsHtml = '';
+            for (let o = 0; o < q.opts.length; o++) {
+                let style = '';
+                let mark = '';
+                if (showExp && o === q.correct) { style = 'style="background:#e0f2e9;"'; mark = ' ✓'; }
+                else if (showExp && selected === o && o !== q.correct) { style = 'style="background:#ffe6e9;"'; mark = ' ✗'; }
+                const disabled = quizSubmitted ? 'disabled' : '';
+                optsHtml += `<div class="option" data-qidx="${i}" data-oidx="${o}" ${style}><input type="radio" name="q${i}" value="${o}" id="q${i}_${o}" ${selected===o ? 'checked' : ''} ${disabled}><label>${String.fromCharCode(65+o)}. ${q.opts[o]}${mark}</label></div>`;
+            }
+            let fb = '';
+            if (showExp && selected !== null) {
+                const isCorrect = (selected === q.correct);
+                fb = `<div class="quiz-feedback ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}">${isCorrect ? '✅' : '❌'} ${q.expl}</div>`;
+            } else if (showExp && selected === null) {
+                fb = `<div class="quiz-feedback wrong-feedback">⚠️ 未作答 / Not answered. 正确答案: ${String.fromCharCode(65+q.correct)}. ${q.opts[q.correct]}</div>`;
+            }
+            html += `<div class="quiz-question"><div class="question-text">${i+1}. ${q.q}</div><div class="options">${optsHtml}</div>${fb}</div>`;
+        }
+        quizContainer.innerHTML = html;
+        if (!quizSubmitted) {
+            document.querySelectorAll('.option').forEach(div => {
+                div.removeEventListener('click', handleClick);
+                div.addEventListener('click', handleClick);
+            });
+        }
+        updateScoreDisplay();
+    }
+
+    function handleClick(e) {
+        if (quizSubmitted) return;
+        const div = e.currentTarget;
+        const radio = div.querySelector('input');
+        if (!radio) return;
+        const match = radio.getAttribute('name')?.match(/q(\d+)/);
+        if (!match) return;
+        const idx = parseInt(match[1]);
+        const val = parseInt(radio.value);
+        userAnswers[idx] = val;
+        renderQuiz();
+    }
+
+    function updateScoreDisplay() {
+        const quiz = getCurrentQuiz();
+        let correct = 0;
+        if (quizSubmitted) {
+            for (let i = 0; i < quiz.length; i++) {
+                if (userAnswers[i] !== null && userAnswers[i] === quiz[i].correct) correct++;
+            }
+        }
+        const prefix = currentLang === 'en' ? 'Score:' : (currentLang === 'sw' ? 'Alama:' : '得分:');
+        scoreDisplay.innerText = `${prefix} ${correct} / 20`;
+        if (quizSubmitted) {
+            let msg = "";
+            if (correct === 20) msg = currentLang === 'en' ? "🎓 Perfect!" : (currentLang === 'sw' ? "🎓 Kamili!" : "🎓 完美！");
+            else if (correct >= 16) msg = currentLang === 'en' ? "🌟 Excellent!" : (currentLang === 'sw' ? "🌟 Bora!" : "🌟 优秀！");
+            else if (correct >= 10) msg = currentLang === 'en' ? "📘 Good, review summaries." : (currentLang === 'sw' ? "📘 Nzuri, kagua muhtasari." : "📘 不错，复习总结。");
+            else msg = currentLang === 'en' ? "📚 Read summaries and try again." : (currentLang === 'sw' ? "📚 Soma muhtasari kisha jaribu tena." : "📚 阅读总结后重试。");
+            globalFeedback.style.display = 'block';
+            globalFeedback.innerHTML = `🏆 ${msg} (${correct}/20)`;
+            attemptStatus.innerText = (currentLang === 'en' ? `Submitted ${new Date().toLocaleTimeString()}` : (currentLang === 'sw' ? `Imewasilishwa ${new Date().toLocaleTimeString()}` : `已提交 ${new Date().toLocaleTimeString()}`));
+        } else {
+            globalFeedback.style.display = 'none';
+            attemptStatus.innerText = '';
+        }
+    }
+
+    function submitQuiz() {
+        if (quizSubmitted) {
+            globalFeedback.style.display = 'block';
+            globalFeedback.innerHTML = currentLang === 'en' ? "⚠️ Already submitted. Reset to try again." : (currentLang === 'sw' ? "⚠️ Tayari umewasilisha. Weka upya." : "⚠️ 已提交，请重置后重试。");
+            return;
+        }
+        quizSubmitted = true;
+        renderQuiz();
+        updateScoreDisplay();
+    }
+
+    function resetQuiz() {
+        quizSubmitted = false;
+        userAnswers = new Array(20).fill(null);
+        renderQuiz();
+        updateScoreDisplay();
+        globalFeedback.style.display = 'none';
+        attemptStatus.innerText = '';
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.getElementById("btnEnglish").classList.toggle("active", lang === "en");
+        document.getElementById("btnSwahili").classList.toggle("active", lang === "sw");
+        document.getElementById("btnChinese").classList.toggle("active", lang === "zh");
+        updateUIText();
+        loadBookSummary();
+        quizSubmitted = false;
+        userAnswers = new Array(20).fill(null);
+        renderQuiz();
+        updateScoreDisplay();
+        globalFeedback.style.display = 'none';
+        attemptStatus.innerText = '';
+    }
+
+    bookSelect.addEventListener("change", (e) => { currentBookKey = e.target.value; loadBookSummary(); });
+    document.getElementById("btnEnglish").addEventListener("click", () => setLanguage("en"));
+    document.getElementById("btnSwahili").addEventListener("click", () => setLanguage("sw"));
+    document.getElementById("btnChinese").addEventListener("click", () => setLanguage("zh"));
+    submitBtn.addEventListener("click", submitQuiz);
+    resetBtn.addEventListener("click", resetQuiz);
+
+    loadBookSummary();
+    renderQuiz();
+    updateUIText();
+    updateScoreDisplay();
+</script>
+</body>
+</html>
